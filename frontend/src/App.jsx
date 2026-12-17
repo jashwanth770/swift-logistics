@@ -14,7 +14,8 @@ import VehicleDetailsPage from './components/VehicleDetailsPage';
 import VehiclesPage from './components/VehiclesPage';
 import WhyChooseUsPage from './components/WhyChooseUsPage';
 
-const BUSINESS_NAME = import.meta.env.VITE_BUSINESS_NAME || 'SwiftMove Logistics';
+const BUSINESS_NAME = 'TRANSOVA';
+const BUSINESS_TAGLINE = 'Move Beyond Limits.';
 const BUSINESS_PHONE = import.meta.env.VITE_BUSINESS_PHONE || '+91 98765 43210';
 const BUSINESS_EMAIL =
   import.meta.env.VITE_BUSINESS_EMAIL || 'support@swiftmovelogistics.in';
@@ -28,6 +29,8 @@ export default function App() {
   const [confirmedBooking, setConfirmedBooking] = useState(null);
   const [preselectedVehicleId, setPreselectedVehicleId] = useState(null);
   const [preselectedType, setPreselectedType] = useState('all');
+  const [vehiclePageCategory, setVehiclePageCategory] = useState('all');
+  const [selectedCatalogVehicle, setSelectedCatalogVehicle] = useState(null);
   const [selectedVehicleForDetails, setSelectedVehicleForDetails] = useState(null);
   const [quickDraft, setQuickDraft] = useState(null);
   const [trackLookup, setTrackLookup] = useState(null);
@@ -53,17 +56,24 @@ export default function App() {
 
   const navItems = [
     { key: 'home', label: 'Home' },
-    { key: 'vehicles', label: 'Vehicles' },
-    { key: 'services', label: 'Services' },
-    { key: 'book', label: 'Book Now' },
-    { key: 'track', label: 'Track' },
-    { key: 'faqs', label: 'FAQs' },
-    { key: 'about', label: 'About' },
+    { key: 'goods', label: 'Goods Transport' },
+    { key: 'passenger', label: 'Passenger Vehicles' },
+    { key: 'bikes', label: 'Bikes' },
+    { key: 'luxury', label: 'Luxury Cars' },
+    { key: 'account', label: customer ? `My Bookings (${customer.name.split(' ')[0]})` : 'My Bookings' },
     { key: 'contact', label: 'Contact' },
-    { key: 'account', label: customer ? `Hi, ${customer.name.split(' ')[0]}` : 'Login' },
   ];
 
   function navigateTo(nextPage) {
+    if (['goods', 'passenger', 'bikes', 'luxury'].includes(nextPage)) {
+      setVehiclePageCategory(nextPage);
+      setPage('vehicles');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (nextPage === 'vehicles') {
+      setVehiclePageCategory('all');
+    }
     setPage(nextPage);
     if (nextPage !== 'book') {
       setConfirmedBooking(null);
@@ -74,6 +84,7 @@ export default function App() {
   function handleBookVehicle(vehicle) {
     const resolvedType = vehicle.backendType || vehicle.type || 'lorry';
     const numericId = typeof vehicle.id === 'number' ? vehicle.id : null;
+    setSelectedCatalogVehicle(vehicle);
     setPreselectedType(resolvedType);
     setPreselectedVehicleId(numericId);
     setConfirmedBooking(null);
@@ -152,11 +163,11 @@ export default function App() {
             onKeyDown={(e) => e.key === 'Enter' && navigateTo('home')}
           >
             <div className="brand-mark" aria-hidden="true">
-              SM
+              TR
             </div>
             <div>
               <h1 className="brand-title">{BUSINESS_NAME}</h1>
-              <span className="brand-sub">Cars • Buses • Bikes • Lorries</span>
+              <span className="brand-sub">{BUSINESS_TAGLINE}</span>
             </div>
           </div>
 
@@ -193,6 +204,7 @@ export default function App() {
 
         {page === 'vehicles' && (
           <VehiclesPage
+            initialCategory={vehiclePageCategory}
             onBookVehicle={handleBookVehicle}
             onViewDetails={handleViewDetails}
           />
@@ -221,6 +233,7 @@ export default function App() {
             <BookingForm
               initialVehicleId={preselectedVehicleId}
               initialTypeFilter={preselectedType}
+              initialCatalogVehicle={selectedCatalogVehicle}
               initialQuickDraft={quickDraft}
               customer={customer}
               customerToken={customerToken}

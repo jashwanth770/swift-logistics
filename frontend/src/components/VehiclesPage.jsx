@@ -3,8 +3,16 @@ import { fetchVehicles } from '../api/client';
 import { COMMERCIAL_CATEGORIES, COMMERCIAL_VEHICLES } from '../data/vehicleCatalog';
 import { formatINR, getVehicleFallbackPhoto } from '../utils/format';
 
-export default function VehiclesPage({ onBookVehicle, onViewDetails }) {
-  const [category, setCategory] = useState('all');
+export default function VehiclesPage({
+  initialCategory = 'all',
+  onBookVehicle,
+  onViewDetails,
+}) {
+  const [category, setCategory] = useState(initialCategory);
+
+  useEffect(() => {
+    setCategory(initialCategory || 'all');
+  }, [initialCategory]);
   const [searchQuery, setSearchQuery] = useState('');
   const [minCapacity, setMinCapacity] = useState('0');
   const [locationFilter, setLocationFilter] = useState('');

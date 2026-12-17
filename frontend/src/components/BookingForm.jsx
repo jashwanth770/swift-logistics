@@ -25,6 +25,7 @@ export default function BookingForm({
   onBookingConfirmed,
   initialVehicleId = null,
   initialTypeFilter = 'all',
+  initialCatalogVehicle = null,
   initialQuickDraft = null,
   customer = null,
   customerToken = '',

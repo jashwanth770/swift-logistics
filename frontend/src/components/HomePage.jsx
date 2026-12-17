@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { fetchVehicles } from '../api/client';
 import { formatINR, getVehicleFallbackPhoto } from '../utils/format';
 
-const BUSINESS_NAME = import.meta.env.VITE_BUSINESS_NAME || 'SwiftMove Logistics';
+const BUSINESS_NAME = 'TRANSOVA';
 
 const VEHICLE_CATEGORIES = [
   {
@@ -172,13 +172,13 @@ export default function HomePage({ onNavigate, onBookCategory, onBookVehicle }) 
       {/* 3. Hero Section */}
       <section className="hero-section">
         <div className="hero-content">
-          <span className="hero-pill">Pan-India Fleet • ₹ INR • IST Scheduling</span>
+          <span className="hero-pill">TRANSOVA • Move Beyond Limits.</span>
           <h2 className="hero-title">
-            Fast, Reliable Transport for Every Load &amp; Journey
+            Move Beyond Limits with Instant Vehicle &amp; Freight Booking
           </h2>
           <p className="hero-subtext">
-            Book verified Bikes, Cars, Buses, and Lorries with upfront ₹ pricing,
-            OTP-secured slots, live GPS tracking, and instant owner dispatch.
+            Book Goods Transport Trucks, Passenger Coaches, Sports Bikes, and Luxury Cars
+            across India with transparent ₹ INR pricing and IST scheduling.
           </p>
           <div className="hero-cta-row">
             <button
@@ -191,18 +191,28 @@ export default function HomePage({ onNavigate, onBookCategory, onBookVehicle }) 
             <button
               type="button"
               className="btn-outline-light"
-              onClick={() => onNavigate('track')}
+              onClick={() => onNavigate('vehicles')}
             >
-              Track Live Booking
+              Explore Fleet
             </button>
           </div>
         </div>
 
-        <div className="hero-media-card">
+        <div className="hero-collage">
           <img
             src="/assets/hero-truck.jpg"
-            alt="SwiftMove Logistics Freight Truck"
-            className="hero-truck-img"
+            alt="TRANSOVA Goods Transport Truck"
+            className="hero-collage-main"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80"
+            alt="TRANSOVA Sports Bike"
+            className="hero-collage-sub"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=600&q=80"
+            alt="TRANSOVA Luxury Car"
+            className="hero-collage-sub"
           />
         </div>
       </section>
