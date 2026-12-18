@@ -147,8 +147,10 @@ const ESTIMATOR_RATES = {
   lorry: { label: 'Lorry / Mini Truck', perKm: 18, minDay: 2200, driver: 600 },
 };
 
-export default function HomePage({ onNavigate, onBookCategory, onBookVehicle }) {
+export default function HomePage({ onNavigate, onBookCategory, onBookVehicle, onTrackLookup }) {
   const [featuredVehicles, setFeaturedVehicles] = useState([]);
+  const [trackCode, setTrackCode] = useState('');
+  const [trackMobile, setTrackMobile] = useState('');
   const [estType, setEstType] = useState('car');
   const [estKm, setEstKm] = useState(45);
   const [estWithDriver, setEstWithDriver] = useState(true);
@@ -172,28 +174,76 @@ export default function HomePage({ onNavigate, onBookCategory, onBookVehicle }) 
       {/* 3. Hero Section */}
       <section className="hero-section">
         <div className="hero-content">
-          <span className="hero-pill">TRANSOVA • Move Beyond Limits.</span>
-          <h2 className="hero-title">
-            Move Beyond Limits with Instant Vehicle &amp; Freight Booking
-          </h2>
+          <span className="hero-pill">TRANSOVA • Global Logistics &amp; Supply Chain</span>
+          <h2 className="hero-title">Moving Your Business Forward.</h2>
           <p className="hero-subtext">
-            Book Goods Transport Trucks, Passenger Coaches, Sports Bikes, and Luxury Cars
-            across India with transparent ₹ INR pricing and IST scheduling.
+            Enterprise-grade Air, Sea, Road Freight, and Fleet Booking across India and
+            global trade corridors with real-time tracking and transparent ₹ INR pricing.
           </p>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (onTrackLookup) {
+                onTrackLookup(trackCode.trim(), trackMobile.trim());
+              } else {
+                onNavigate('track');
+              }
+            }}
+            style={{
+              display: 'flex',
+              gap: 8,
+              flexWrap: 'wrap',
+              marginBottom: 20,
+              background: 'rgba(255,255,255,0.1)',
+              padding: 10,
+              borderRadius: 10,
+              border: '1px solid rgba(255,255,255,0.18)',
+            }}
+          >
+            <input
+              type="text"
+              placeholder="Tracking / Booking ID (e.g. SM-1001)"
+              value={trackCode}
+              onChange={(e) => setTrackCode(e.target.value)}
+              style={{
+                flex: '1 1 180px',
+                padding: '10px 12px',
+                borderRadius: 8,
+                border: 'none',
+                fontSize: '0.9rem',
+              }}
+            />
+            <input
+              type="text"
+              placeholder="Mobile (optional)"
+              value={trackMobile}
+              onChange={(e) => setTrackMobile(e.target.value)}
+              style={{
+                flex: '0 1 140px',
+                padding: '10px 12px',
+                borderRadius: 8,
+                border: 'none',
+                fontSize: '0.9rem',
+              }}
+            />
+            <button type="submit" className="btn-accent">
+              Track Shipment
+            </button>
+          </form>
           <div className="hero-cta-row">
             <button
               type="button"
               className="btn-accent"
               onClick={() => onBookCategory('all')}
             >
-              Book a Vehicle Now
+              Get a Quote / Book Shipment
             </button>
             <button
               type="button"
               className="btn-outline-light"
-              onClick={() => onNavigate('vehicles')}
+              onClick={() => onNavigate('services')}
             >
-              Explore Fleet
+              Explore Services
             </button>
           </div>
         </div>

@@ -56,12 +56,13 @@ export default function App() {
 
   const navItems = [
     { key: 'home', label: 'Home' },
-    { key: 'goods', label: 'Goods Transport' },
-    { key: 'passenger', label: 'Passenger Vehicles' },
-    { key: 'bikes', label: 'Bikes' },
-    { key: 'luxury', label: 'Luxury Cars' },
-    { key: 'account', label: customer ? `My Bookings (${customer.name.split(' ')[0]})` : 'My Bookings' },
+    { key: 'vehicles', label: 'Vehicles' },
+    { key: 'services', label: 'Services' },
+    { key: 'track', label: 'Tracking' },
+    { key: 'about', label: 'About' },
     { key: 'contact', label: 'Contact' },
+    { key: 'account', label: customer ? `My Account (${customer.name.split(' ')[0]})` : 'Login' },
+    { key: 'admin', label: 'Admin' },
   ];
 
   function navigateTo(nextPage) {
@@ -187,7 +188,7 @@ export default function App() {
               className="btn-cta-nav"
               onClick={() => handleBookCategory('all')}
             >
-              Book Now
+              Get a Quote
             </button>
           </nav>
         </div>
@@ -199,6 +200,7 @@ export default function App() {
             onNavigate={navigateTo}
             onBookCategory={handleBookCategory}
             onBookVehicle={handleBookVehicle}
+            onTrackLookup={handleTrackLookup}
           />
         )}
 

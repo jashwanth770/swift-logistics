@@ -1,39 +1,45 @@
 const SERVICES = [
   {
-    icon: '⚡',
-    title: 'Express Parcel & Last-Mile',
-    desc: 'Same-day 2-wheeler and 3-wheeler deliveries for documents, pharma, food, and e-commerce parcels.',
-    cta: 'Book Small Vehicle',
+    icon: '✈️',
+    title: 'Air Freight',
+    desc: 'Priority air cargo and charter solutions connecting major international airports with customs clearance and tarmac-to-door delivery.',
+    cta: 'Book Air Freight',
+  },
+  {
+    icon: '🚢',
+    title: 'Sea Freight',
+    desc: 'Full Container Load (FCL) and Less than Container Load (LCL) ocean shipping across global ports with end-to-end documentation.',
+    cta: 'Book Sea Freight',
   },
   {
     icon: '🚛',
-    title: 'Full Truckload (FTL) Freight',
-    desc: 'Dedicated 14ft, 17ft, 20ft, 24ft, and 32ft SXL/MXL container trucks for pan-India B2B & factory cargo.',
-    cta: 'Book Truck',
+    title: 'Road Freight',
+    desc: 'Pan-India and cross-border FTL/LTL trucking with GPS-tracked mini trucks, container carriers, and heavy trailers.',
+    cta: 'Book Road Freight',
   },
   {
-    icon: '❄️',
-    title: 'Cold Chain & Reefer Logistics',
-    desc: 'Temperature-controlled refrigerated trucks (-20°C to +15°C) with live thermal monitoring.',
-    cta: 'Book Reefer',
+    icon: '🏭',
+    title: 'Warehousing',
+    desc: 'Climate-controlled fulfillment centers, bonded storage, palletization, and real-time inventory visibility.',
+    cta: 'Request Storage',
   },
   {
-    icon: '🏗️',
-    title: 'Heavy, Crane & Hydraulic ODC',
-    desc: 'Flatbeds, tippers, tankers, hydra cranes, and hydraulic modular axles for industrial & project cargo.',
-    cta: 'Book Specialized',
+    icon: '⚡',
+    title: 'Express Delivery',
+    desc: 'Time-definite same-day and next-day parcel delivery for urgent commercial, pharma, and e-commerce shipments.',
+    cta: 'Book Express',
   },
   {
-    icon: '🚌',
-    title: 'Corporate & Group Passenger Fleet',
-    desc: 'AC sedans, SUVs, and 20–45 seater luxury coaches for airport transfers, weddings, and offsites.',
-    cta: 'Book Passenger Fleet',
+    icon: '🌐',
+    title: 'International Shipping',
+    desc: 'Seamless cross-border freight forwarding, export-import compliance, and multi-modal customs brokerage.',
+    cta: 'Ship Internationally',
   },
   {
-    icon: '🏠',
-    title: 'Home & Office Relocation',
-    desc: 'End-to-end packing, loading helpers, weatherproof closed containers, and transit insurance.',
-    cta: 'Book Relocation',
+    icon: '🔗',
+    title: 'Supply Chain Management',
+    desc: 'End-to-end control tower orchestration, route optimization, vendor consolidation, and SLA analytics.',
+    cta: 'Consult Our Team',
   },
 ];
 
@@ -41,9 +47,9 @@ export default function ServicesPage({ onNavigate }) {
   return (
     <section className="section-block">
       <div className="card">
-        <h2 className="section-title">Our Logistics &amp; Transport Services</h2>
+        <h2 className="section-title">Global Logistics &amp; Supply Chain Services</h2>
         <p className="section-subtitle">
-          Comprehensive commercial freight, specialized haulage, and passenger mobility across India.
+          Enterprise-grade Air, Sea, Road, Warehousing, and Supply Chain solutions engineered for reliability.
         </p>
       </div>
 
@@ -59,7 +65,7 @@ export default function ServicesPage({ onNavigate }) {
               type="button"
               className="btn-accent"
               style={{ marginTop: 'auto' }}
-              onClick={() => onNavigate('vehicles')}
+              onClick={() => onNavigate('book')}
             >
               {s.cta} →
             </button>

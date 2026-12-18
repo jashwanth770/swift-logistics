@@ -51,6 +51,68 @@ export default function TrackBookingPage({ initialLookup = null }) {
     }
   }, [initialLookup]);
 
+  function handleShowDemoModel() {
+    setError('');
+    setActionMessage('Showing Live Tracking Demonstration Model (Sample Data).');
+    setBooking({
+      bookingCode: 'BK-DEMO-2026',
+      trackingId: 'TRK-DEMO-884210',
+      invoiceNumber: 'INV-DEMO-2026',
+      status: 'in_transit',
+      vehicleType: 'lorry',
+      vehicleModel: '17-Foot Eicher Pro 2059 (Closed Container)',
+      registrationNumber: 'KA01TR8842',
+      customerName: 'Demo Customer',
+      customerMobile: '9876543210',
+      pickupLocation: 'Peenya Industrial Area, Bengaluru',
+      dropLocation: 'SIPCO Industrial Park, Hosur',
+      startTimeIST: '18 Dec 2026, 09:30 AM IST',
+      endTimeIST: '18 Dec 2026, 02:30 PM IST',
+      estimatedKm: 52,
+      estimatedFareInr: 2368,
+      paymentStatus: 'paid',
+      withDriver: true,
+      driverName: 'Ramesh Kumar',
+      driverMobile: '+91 98450 11223',
+      gpsProgressPercent: 68,
+      gpsLocationName: 'Attibele Toll Plaza, NH-44',
+      gpsSpeedKmh: 58,
+      gpsLat: 12.7823,
+      gpsLng: 77.7702,
+      gpsUpdatedAtIST: '18 Dec 2026, 11:04 AM IST',
+      trackingEvents: [
+        {
+          id: 1,
+          status: 'pending',
+          locationName: 'TRANSOVA Control Tower',
+          note: 'Booking confirmed & slot locked.',
+          createdAtIST: '18 Dec 2026, 08:45 AM IST',
+        },
+        {
+          id: 2,
+          status: 'accepted',
+          locationName: 'Bengaluru Dispatch Hub',
+          note: 'Driver Ramesh Kumar assigned (KA01TR8842).',
+          createdAtIST: '18 Dec 2026, 09:00 AM IST',
+        },
+        {
+          id: 3,
+          status: 'dispatched',
+          locationName: 'Peenya Industrial Area, Bengaluru',
+          note: 'Cargo loaded & sealed. Departed pickup point.',
+          createdAtIST: '18 Dec 2026, 09:35 AM IST',
+        },
+        {
+          id: 4,
+          status: 'in_transit',
+          locationName: 'Attibele Toll Plaza, NH-44',
+          note: 'Moving smoothly at 58 km/h. ETA: 12:15 PM IST.',
+          createdAtIST: '18 Dec 2026, 11:04 AM IST',
+        },
+      ],
+    });
+  }
+
   async function handleSearch(e) {
     e.preventDefault();
     await runLookup(bookingCode, mobile);
@@ -132,9 +194,16 @@ export default function TrackBookingPage({ initialLookup = null }) {
               required
             />
           </div>
-          <div className="field full">
-            <button type="submit" className="btn btn-blue" disabled={loading}>
+          <div className="field full" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <button type="submit" className="btn-accent" disabled={loading}>
               {loading ? 'Locating Vehicle...' : 'Track Live Status & GPS'}
+            </button>
+            <button
+              type="button"
+              className="btn-secondary-outline"
+              onClick={handleShowDemoModel}
+            >
+              Preview Live Tracking Model (Demo)
             </button>
           </div>
         </form>
